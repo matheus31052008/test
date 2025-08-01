@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exemplo de addEventListener</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0f0f5;
+      text-align: center;
+      padding: 50px;
+    }
+
+    .container {
+      background-color: #ffffff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px #ccc;
+      max-width: 600px;
+      margin: auto;
+    }
+
+    #texto {
+      font-size: 20px;
+      margin: 20px 0;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      margin: 5px;
+      background-color: #007bff;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    pre {
+      background-color: #eee;
+      padding: 10px;
+      text-align: left;
+      overflow-x: auto;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>addEventListener em JavaScript</h1>
+    <p>
+      O método <code>addEventListener</code> permite adicionar interatividade aos elementos HTML. Veja o exemplo abaixo:
+    </p>
+    <div id="texto">Clique no botão para mudar minha cor!</div>
+
+    <!-- Botões -->
+    <button id="botao">Mudar cor</button>
+    <button id="botao-reset">Resetar cor</button>
+    <button id="botao-texto">Mudar texto</button>
+
+    <h2>🧩 Código JavaScript</h2>
+    <pre><code id="codigo-js"></code></pre>
+  </div>
+
+  <script>
+    const cores = ['red', 'blue', 'green', 'orange', 'purple'];
+    let indice = 0;
+
+    const botao = document.getElementById('botao');
+    const texto = document.getElementById('texto');
+    const botaoReset = document.getElementById('botao-reset');
+    const botaoTexto = document.getElementById('botao-texto');
+
+    // Mudar cor
+    botao.addEventListener('click', function () {
+      texto.style.color = cores[indice];
+      indice = (indice + 1) % cores.length;
+    });
+
+    // Resetar cor
+    botaoReset.addEventListener('click', function () {
+      texto.style.color = '';
+    });
+
+    // Mudar texto
+    botaoTexto.addEventListener('click', function () {
+      texto.textContent = 'O texto foi alterado com sucesso!';
+    });
+
+    // Exibe o código como exemplo
+    const codigoVisivel = `const cores = ['red', 'blue', 'green', 'orange', 'purple'];
+let indice = 0;
+
+const botao = document.getElementById('botao');
+const texto = document.getElementById('texto');
+const botaoReset = document.getElementById('botao-reset');
+const botaoTexto = document.getElementById('botao-texto');
+
+botao.addEventListener('click', function () {
+  texto.style.color = cores[indice];
+  indice = (indice + 1) % cores.length;
+});
+
+botaoReset.addEventListener('click', function () {
+  texto.style.color = '';
+});
+
+botaoTexto.addEventListener('click', function () {
+  texto.textContent = 'O texto foi alterado com sucesso!';
+});`;
+
+    document.getElementById('codigo-js').textContent = codigoVisivel;
+  </script>
+</body>
+</html>
